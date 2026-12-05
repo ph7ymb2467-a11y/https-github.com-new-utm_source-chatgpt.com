@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد مهندس الطرق</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>مساعد مهندس الطرق</h1>
+        <p>أدوات حسابية ومساعدة لأعمال تنفيذ الطرق</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>أهلاً بيك يا باشمهندس</h2>
+            <p>ابدأ باستخدام أدوات التطبيق لمساعدتك في أعمال الموقع.</p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
