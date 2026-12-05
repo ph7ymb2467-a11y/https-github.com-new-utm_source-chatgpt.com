@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b35"><meta name="description" content="حاسبة الطرق الاحترافية لإدارة وحصر كميات تنفيذ الطرق، من تطوير Mostafa Dief">
+<meta name="application-name" content="حاسبة الطرق الاحترافية">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>حاسبة الطرق الاحترافية | Mostafa Dief</title>
+</head>
+<body>
+<header><div class="brand"><div class="logo">RC</div><div><h1>حاسبة الطرق الاحترافية</h1><p>Road Calculator Pro • نظام حصر وإدارة تنفيذ الطرق</p><small class="developer-tag">تطوير وبرمجة: Mostafa Dief</small></div></div><button id="installBtn" class="ghost" hidden>تثبيت التطبيق</button></header>
+<main>
+<section class="card project-head">
+<div class="grid">
+<div><label>اسم المشروع</label><input id="projectName" placeholder="مثال: إنشاء طريق شبين الكوم"></div>
+<div><label>المهندس / مسؤول الحصر</label><input id="engineer" placeholder="اسم المهندس"></div>
+<div><label>تاريخ التقرير</label><input id="reportDate" type="date"></div>
+<div><label>ملاحظات المشروع</label><input id="projectNotes" placeholder="ملاحظات عامة"></div>
+</div>
+<div class="actions"><button id="saveProject">حفظ المشروع</button><button id="loadProject" class="ghost">فتح مشروع محفوظ</button><button id="newProject" class="ghost">مشروع جديد</button></div>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="dashboard">لوحة التحكم</button>
+<button class="tab" data-tab="stations">القطاعات والمحطات</button>
+<button class="tab" data-tab="layers">طبقات الطريق</button>
+<button class="tab" data-tab="compare">تصميم / تنفيذ</button>
+<button class="tab" data-tab="equipment">المعدات والإنتاجية</button>
+<button class="tab" data-tab="reports">التقارير</button>
+<button class="tab" data-tab="saved">المشاريع</button>
+</nav>
+
+<section id="dashboard" class="panel active">
+<div class="stats">
+<div class="stat card"><small>إجمالي مساحة الطريق</small><b id="statArea">0 م²</b></div>
+<div class="stat card"><small>إجمالي حجم القطاعات</small><b id="statVolume">0 م³</b></div>
+<div class="stat card"><small>عدد القطاعات المسجلة</small><b id="statStations">0</b></div>
+<div class="stat card"><small>إنتاجية المعدات المسجلة</small><b id="statProduction">0 وحدة/يوم</b></div>
+</div>
+<div class="card"><h2>نظرة عامة على المشروع</h2><div id="dashboardSummary" class="muted">أضف القطاعات والطبقات لعرض ملخص المشروع.</div></div>
+<div class="card"><h2>ملاحظة هندسية مهمة</h2><p class="hint">النتائج أداة مساعدة للحصر. راجع الرسومات التنفيذية والمناسيب والمواصفات ونتائج الاختبارات واعتماد الاستشاري قبل التوريد أو التنفيذ.</p></div>
+</section>
+
+<section id="stations" class="panel card">
+<h2>حساب القطاعات العرضية والمحطات</h2>
+<p class="hint">أدخل المحطة، مساحة القطاع، وعرض الطريق. يحسب البرنامج الحجم بين كل قطاعين متتاليين بطريقة متوسط المساحتين (Average End Area).</p>
+<div class="grid">
+<div><label>رقم / محطة القطاع</label><input id="stationNo" placeholder="0+000"></div>
+<div><label>المساحة (م²)</label><input id="stationArea" type="number" min="0" step="0.01" placeholder="مثلاً 12.5"></div>
+<div><label>عرض الطريق (م) – اختياري</label><input id="stationWidth" type="number" min="0" step="0.01" placeholder="مثلاً 10"></div>
+<div><label>ملاحظات</label><input id="stationNote" placeholder="حفر / ردم / قطاع مختلط"></div>
+</div>
+<button id="addStation" class="primary">إضافة القطاع</button>
+<div class="table-wrap"><table><thead><tr><th>المحطة</th><th>المساحة م²</th><th>العرض م</th><th>ملاحظات</th><th>حجم بين القطاع السابق م³</th><th></th></tr></thead><tbody id="stationRows"></tbody></table></div>
+<div class="result" id="stationTotal">إجمالي الحجم: 0 م³</div>
+</section>
+
+<section id="layers" class="panel card">
+<h2>حاسبة طبقات الرصف</h2>
+<div class="grid">
+<div><label>اسم الطبقة</label><select id="layerName"><option>Subgrade - تربة التأسيس</option><option>Selected Fill - إحلال</option><option>Subbase - أساس مساعد</option><option>Base Course - طبقة أساس</option><option>Asphalt Binder - رابطة أسفلتية</option><option>Asphalt Wearing - سطحية أسفلتية</option><option>Prime Coat - رش تشريب</option><option>Tack Coat - رش لصق</option></select></div>
+<div><label>الطول (م)</label><input id="layerLength" type="number" min="0" value="1000"></div>
+<div><label>العرض (م)</label><input id="layerWidth" type="number" min="0" value="10"></div>
+<div><label>السمك بعد الدمك (سم)</label><input id="layerThickness" type="number" min="0" value="20"></div>
+<div><label>الكثافة (طن/م³) – عند الحاجة</label><input id="layerDensity" type="number" min="0" step="0.01" value="2.2"></div>
+<div><label>الهالك (%)</label><input id="layerWaste" type="number" min="0" step="0.1" value="5"></div>
+<div><label>الكمية التصميمية المعتمدة (م³ أو طن)</label><input id="layerDesign" type="number" min="0" step="0.01" placeholder="اختياري"></div>
+</div>
+<button id="addLayer" class="primary">إضافة الطبقة للحصر</button>
+<div class="table-wrap"><table><thead><tr><th>الطبقة</th><th>المساحة م²</th><th>السمك سم</th><th>الحجم م³</th><th>الوزن طن</th><th>الهالك</th><th></th></tr></thead><tbody id="layerRows"></tbody></table></div>
+</section>
+
+<section id="compare" class="panel card">
+<h2>متابعة الكميات ونسب الإنجاز</h2>
+<p class="hint">أدخل القيم بنفس وحدة القياس لكل بند؛ البرنامج يحسب الفرق ونسبة الإنجاز.</p>
+<div class="grid">
+<div><label>اسم البند / الطبقة</label><input id="compareName" placeholder="مثلاً Subbase"></div>
+<div><label>وحدة القياس</label><select id="compareUnit"><option>م³</option><option>طن</option><option>م²</option><option>م ط</option></select></div>
+<div><label>الكمية التصميمية</label><input id="compareDesign" type="number" min="0" step="0.01"></div>
+<div><label>الكمية المنفذة</label><input id="compareActual" type="number" min="0" step="0.01"></div>
+</div>
+<button id="addCompare" class="primary">إضافة المقارنة</button>
+<div class="table-wrap"><table><thead><tr><th>البند</th><th>الوحدة</th><th>تصميمي</th><th>منفذ</th><th>الفرق</th><th>إنجاز %</th><th></th></tr></thead><tbody id="compareRows"></tbody></table></div>
+</section>
+
+<section id="equipment" class="panel card">
+<h2>حاسبة إنتاجية معدات الطرق</h2>
+<div class="grid">
+<div><label>اسم المعدة</label><select id="eqName"><option>Grader - جريدر</option><option>Vibratory Roller - هراس اهتزازي</option><option>Pneumatic Roller - هراس كاوتش</option><option>Steel Wheel Roller - هراس حديد</option><option>Asphalt Paver - فرادة أسفلت</option><option>Excavator - حفار</option><option>Wheel Loader - لودر</option><option>Dump Truck - سيارة نقل</option><option>Water Tanker - سيارة مياه</option><option>Bulldozer - بلدوزر</option></select></div>
+<div><label>الكمية المنتجة في الساعة</label><input id="eqRate" type="number" min="0" step="0.01" placeholder="م³/ساعة أو طن/ساعة"></div>
+<div><label>ساعات العمل الفعلية يوميًا</label><input id="eqHours" type="number" min="0" step="0.5" value="8"></div>
+<div><label>عدد المعدات</label><input id="eqCount" type="number" min="0" value="1"></div>
+<div><label>أيام العمل المطلوبة</label><input id="eqDays" type="number" min="0" value="1"></div>
+<div><label>الوحدة</label><select id="eqUnit"><option>م³</option><option>طن</option><option>م²</option><option>م ط</option><option>نقلة</option></select></div>
+</div>
+<button id="addEquipment" class="primary">احسب وسجل الإنتاجية</button>
+<div class="table-wrap"><table><thead><tr><th>المعدة</th><th>إنتاج/ساعة</th><th>عدد</th><th>ساعة/يوم</th><th>إنتاج يومي</th><th>إنتاج خلال المدة</th><th></th></tr></thead><tbody id="equipmentRows"></tbody></table></div>
+<p class="hint">الإنتاجية المدخلة يجب أن تمثل معدلًا واقعيًا للمعدة في ظروف الموقع، ولا تُعد قيمة قياسية ثابتة.</p>
+</section>
+
+<section id="reports" class="panel card">
+<h2>التقارير والنسخ الاحتياطي</h2>
+<p class="hint">أنشئ تقريرًا للطباعة أو احفظ جداول الحصر بصيغة CSV يمكن فتحها في Excel.</p>
+<div class="actions"><button id="printReport">طباعة / حفظ PDF</button><button id="exportAll" class="ghost">تصدير كل البيانات CSV</button><button id="backup" class="ghost">نسخة احتياطية JSON</button><label class="filebtn">استيراد نسخة JSON<input id="restore" type="file" accept=".json,application/json" hidden></label></div>
+<div id="reportPreview" class="report-preview"></div>
+</section>
+
+<section id="saved" class="panel card">
+<h2>أرشيف المشاريع</h2><div id="savedList"></div>
+</section>
+</main>
+<footer><strong>حاسبة الطرق الاحترافية | Road Calculator Pro</strong><br>الإصدار 3.0 العربي • تطوير وبرمجة: <strong>Mostafa Dief</strong><br>جميع البيانات محفوظة محليًا على هذا الجهاز</footer>
+<script src="app.js"></script>
+</body></html>
